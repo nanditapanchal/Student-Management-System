@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleap.org"
+    th:replace="~{base::layout(~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title>Mark Attendance | CampusFlow</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        /* Custom Theme Styles */
+        .theme-color {
+            background-color: #6610f2 !important;
+            color: white !important;
+        }
+        .theme-text {
+            color: #6610f2 !important;
+        }
+        .card-custom {
+            border-top: 5px solid #6610f2;
+        }
+        input[type="radio"] {
+            transform: scale(1.3);
+            margin: 0 8px;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <section class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="card shadow-lg p-4 card-custom">
+                    <div class="card-header text-center theme-color">
+                        <h3 class="fw-bold mb-0">Mark Attendance</h3>
+                    </div>
+                    
+                    <!-- Success & Error Messages -->
+                    <div class="text-center mt-3">
+                        <th:block th:if="${session.succMsg}">
+                            <div class="alert alert-success" role="alert">
+                                [[${session.succMsg}]]
+                                <th:block th:text="${@commonServiceImpl.removeSessionMessage}"></th:block>
+                            </div>
+                        </th:block>
+                        <th:block th:if="${session.errorMsg}">
+                            <div class="alert alert-danger" role="alert">
+                                [[${session.errorMsg}]]
+                                <th:block th:text="${@commonServiceImpl.removeSessionMessage}"></th:block>
+                            </div>
+                        </th:block>
+                    </div>
+
+                    <div class="card-body">
+                        <form th:action="@{/admin/save}" method="post">
+                            <input type="hidden" name="subjectId" th:value="${subjectId}">
+
+                            <div class="table-responsive">
+                                <table class="table table-bordered text-center">
+                                    <thead class="theme-color">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Student Name</th>
+                                            <th>Present</th>
+                                            <th>Absent</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="student,c : ${enrolledStudents}">
+                                            <th scope="row" th:text="${c.count}"></th>
+                                            <td class="fw-bold text-secondary" th:text="${student.student.name}"></td>
+                                            <td>
+                                                <input type="radio" class="form-check-input"
+                                                    th:name="'attendanceData[' + ${student.student.id} + ']'"
+                                                    value="true">
+                                            </td>
+                                            <td>
+                                                <input type="radio" class="form-check-input"
+                                                    th:name="'attendanceData[' + ${student.student.id} + ']'"
+                                                    value="false">
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="text-center mt-4">
+                                <button type="submit" class="btn btn-lg btn-primary px-4 shadow-sm">
+                                    Save Attendance
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base::layout(~{::section})}">
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+	<section>
+		<div class="container-fluid p-5 mt-5">
+			<div class="row">
+				<div class="col-md-4">
+					<div class="card card-sh">
+						<div class="card-header text-center ">
+							<p class="fs-4">Add Course</p>
+							<th:block th:if="${session.succMsg}">
+								<p class="text-success fw-bold">[[${session.succMsg}]]</p>
+								<th:block th:text="${@commonServiceImpl.removeSessionMessage}"></th:block>
+							</th:block>
+							<th:block th:if="${session.errorMsg}">
+								<p class="text-danger fw-bold">[[${session.errorMsg}]]</p>
+								<th:block th:text="${@commonServiceImpl.removeSessionMessage}"></th:block>
+							</th:block>
+						</div>
+						<div class="card-body">
+							<form action="/admin/saveCourse" method="post"
+								enctype="multipart/form-data">
+								<div class="mb-3">
+									<label>Enter Course Title</label> <input type="text" name="title"
+										class="form-control">
+								</div>
+								<div class="mb-3">
+									<label>Department</label> <select class="form-control"
+										name="department">
+										<option>--select--</option>
+										<option th:each="d:${departments}" th:value="${d.id}">[[${d.name}]]</option>
+									</select>
+								</div>
+								<button class="btn btn-primary col-md-12 mt-2">Save</button>
+							</form>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-md-8">
+					<div class="card card-sh">
+						<div class="card-header text-center fs-4">Course Details</div>
+						<div class="card-body">
+							<table class="table">
+								<thead>
+									<tr>
+										<th scope="col">Sl No</th>
+										<th scope="col">Course</th>
+										<th scope="col">Department</th>
+										<th scope="col">Action</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr th:each="cour,c:${courses}">
+										<th scope="row">[[${c.count}]]</th>
+										<td>[[${cour.title}]]</td>
+										<td>[[${cour.department.name}]]</td>
+										<td><a th:href="@{'/admin/loadEditCourse/' + ${cour.id}}" class="btn btn-primary btn-sm"><i
+												class="fa-solid fa-pen-to-square  fa-1x"></i> Edit </a> <a
+											th:href="@{'/admin/deleteCourse/' + ${cour.id}}" class="btn btn-danger btn-sm"><i
+												class="fa-solid fa-trash  fa-1x"></i>Delete</a></td>
+									</tr>
+
+								</tbody>
+							</table>
+
+							<div class="row">
+								<div class="col-md-4">Total Course : 5</div>
+								<div class="col-md-6">
+
+									<nav aria-label="Page navigation example">
+										<ul class="pagination">
+											<li class="page-item"><a class="page-link" href="#"
+												aria-label="Previous"> <span aria-hidden="true">&laquo;</span>
+											</a></li>
+
+											<li class="page-item"><a class="page-link" href="#">1</a></li>
+
+											<li class="page-item"><a class="page-link" href="#"
+												aria-label="Next"> <span aria-hidden="true">&raquo;</span>
+											</a></li>
+										</ul>
+									</nav>
+								</div>
+
+							</div>
+						</div>
+					</div>
+
+				</div>
+
+			</div>
+		</div>
+	</section>
+</body>
+</html>

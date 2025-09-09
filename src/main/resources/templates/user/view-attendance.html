@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleap.org"
+	th:replace="~{base::layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<section>
+		<div class="container mt-5 p-5">
+			<div class="row">
+
+				<div class="card shadow p-3 mb-5 bg-body-tertiary rounded">
+					<div class="card-header text-center">
+						<p class="fs-4 text-center">View Attendance</p>
+						<th:block th:if="${session.succMsg}">
+							<p class="text-success fw-bold">[[${session.succMsg}]]</p>
+							<th:block th:text="${@commonServiceImpl.removeSessionMessage}"></th:block>
+						</th:block>
+						<th:block th:if="${session.errorMsg}">
+							<p class="text-danger fw-bold">[[${session.errorMsg}]]</p>
+							<th:block th:text="${@commonServiceImpl.removeSessionMessage}"></th:block>
+						</th:block>
+					</div>
+					<div class="card-body">
+						<table class="table table-bordered">
+							<thead>
+								<tr>
+									<th>Date</th>
+									<th>Subject</th>
+									<th>Status</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr th:each="attendance : ${attendanceRecords}">
+									<td th:text="${attendance.date}"></td>
+									<td th:text="${attendance.subject.name}"></td>
+									<td th:text="${attendance.status ? 'Present' : 'Absent'}"></td>
+								</tr>
+							</tbody>
+						</table>
+
+
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+</html>

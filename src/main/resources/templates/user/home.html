@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleap.org"
+	th:replace="~{base::layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<section>
+		<div class="container p-5">
+			<p class="text-center fs-3 mt-4">Student Dashboard</p>
+			<div class="row p-5">
+
+				<div class="col-md-4 mt-4">
+					<a href="/user/overall-attendance" class="text-decoration-none">
+						<div class="card card-sh">
+							<div class="card-body text-center text-primary">
+								<i class="fa-solid fa-user-plus fa-3x"></i>
+								<h4>Overall Attendance</h4>
+							</div>
+						</div>
+					</a>
+				</div>
+				
+				<div class="col-md-4 mt-4">
+					<a href="/user/subject-attendance" class="text-decoration-none">
+						<div class="card card-sh">
+							<div class="card-body text-center text-primary">
+								<i class="fa-solid fa-user-plus fa-3x"></i>
+								<h4>Subject Wise Attendance</h4>
+							</div>
+						</div>
+					</a>
+				</div>
+				
+				<div class="col-md-4 mt-4">
+					<a href="/user/course-registration" class="text-decoration-none">
+						<div class="card card-sh">
+							<div class="card-body text-center text-primary">
+								<i class="fa-solid fa-user-plus fa-3x"></i>
+								<h4>Course Registration</h4>
+							</div>
+						</div>
+					</a>
+				</div>
+
+				<div class="col-md-4 mt-4">
+					<a href="/user/select-session" class="text-decoration-none">
+						<div class="card card-sh">
+							<div class="card-body text-center text-primary">
+								<i class="fa-solid fa-user-plus fa-3x"></i>
+								<h4>Attendance</h4>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div class="col-md-4 mt-4">
+					<a href="/admin/add-admin" class="text-decoration-none">
+						<div class="card card-sh">
+							<div class="card-body text-center text-primary">
+								<i class="fa-solid fa-user-plus fa-3x"></i>
+								<h4>Classroom</h4>
+							</div>
+						</div>
+					</a>
+				</div>
+				<div class="col-md-4 mt-4">
+					<a href="/admin/users" class="text-decoration-none">
+						<div class="card card-sh">
+							<div class="card-body text-center text-primary">
+								<i class="fa-solid fa-circle-user fa-3x"></i>
+								<h4>TimaTable</h4>
+							</div>
+						</div>
+					</a>
+				</div>
+
+
+
+				<div class="col-md-4 mt-4">
+					<a href="/admin/teachers" class="text-decoration-none">
+						<div class="card card-sh">
+							<div class="card-body text-center text-primary">
+								<i class="fa-solid fa-circle-user fa-3x"></i>
+								<h4>Payments</h4>
+							</div>
+						</div>
+					</a>
+				</div>
+				
+				<div class="col-md-4 mt-4">
+					<a href="/user/onlinecourses" class="text-decoration-none">
+						<div class="card card-sh">
+							<div class="card-body text-center text-primary">
+								<i class="fa-solid fa-circle-user fa-3x"></i>
+								<h4>Online Courses</h4>
+							</div>
+						</div>
+					</a>
+				</div>
+
+
+
+			</div>
+		</div>
+
+	</section>
+</body>
+</html>

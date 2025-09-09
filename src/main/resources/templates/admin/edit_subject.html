@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base::layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<section>
+		<div class="container-fluid p-5 mt-5">
+			<div class="row">
+				<div class="col-md-4 offset-md-4">
+					<div class="card card-sh">
+						<div class="card-header text-center ">
+							<p class="fs-4">Edit Subject</p>
+							<th:block th:if="${session.succMsg}">
+								<p class="text-success fw-bold">[[${session.succMsg}]]</p>
+								<th:block th:text="${@commonServiceImpl.removeSessionMessage}"></th:block>
+							</th:block>
+							<th:block th:if="${session.errorMsg}">
+								<p class="text-danger fw-bold">[[${session.errorMsg}]]</p>
+								<th:block th:text="${@commonServiceImpl.removeSessionMessage}"></th:block>
+							</th:block>
+						</div>
+						<div class="card-body">
+							<form action="/admin/updateSubject" method="post"
+								enctype="multipart/form-data">
+								<input type="hidden" name="id" th:value="${subject.id}">
+								<div class="mb-3">
+									<label>Enter Subject</label> <input type="text" name="name"
+										th:value="${subject.name}" class="form-control">
+								</div>
+								<div class="mb-3">
+									<label>Enter Credits</label> <input type="number"
+										name="credits" th:value="${subject.credits}" class="form-control">
+								</div>
+								<div class="mb-3">
+									<label>Session</label> <select class="form-control"
+										name="course">
+										<option>[[${subject.session.name}]]</option>
+										<option th:each="s:${sesss}" th:value="${s.id}">[[${s.name}]]</option>
+									</select>
+								</div>
+								<button class="btn btn-primary col-md-12 mt-2">Update</button>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+</html>

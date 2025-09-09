@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleap.org"
+	th:replace="~{base::layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<section>
+		<div class="container mt-5 p-5">
+			<div class="row">
+
+				<div class="card shadow p-3 mb-5 bg-body-tertiary rounded"
+					data-aos="fade-up" data-aos-offset="300"
+					data-aos-easing="ease-in-sine">
+					<div class="card-header text-center">
+						<p class="fs-4 text-center">Register</p>
+						<th:block th:if="${session.succMsg}">
+							<p class="text-success fw-bold">[[${session.succMsg}]]</p>
+							<th:block th:text="${@commonServiceImpl.removeSessionMessage}"></th:block>
+						</th:block>
+						<th:block th:if="${session.errorMsg}">
+							<p class="text-danger fw-bold">[[${session.errorMsg}]]</p>
+							<th:block th:text="${@commonServiceImpl.removeSessionMessage}"></th:block>
+						</th:block>
+					</div>
+					<div class="card-body">
+						<form action="/admin/saveUser" th:object="${user}"
+							enctype="multipart/form-data" id="userRegister"
+							method="post">
+							<div class="row">
+								<div class="col">
+									<label class="form-label">Full Name</label> <input
+										required="required" class="form-control" name="name"
+										type="text">
+								</div>
+
+								<div class="col">
+									<label class="form-label">Mobile Number</label> <input
+										required="required" class="form-control" name="mobileNumber"
+										type="number">
+								</div>
+
+							</div>
+
+
+							<div class="row">
+								<div class="col">
+									<label class="form-label">Email</label> <input
+										required="required" class="form-control" name="email"
+										type="email">
+								</div>
+								<div class="col">
+									<label class="form-label">Admission Number</label> <input
+										class="form-control" type="text" th:field="*{admissionNo}" name="addmissionNO" required="required">
+								</div>
+
+								<div class="col">
+									<label class="form-label">Enrollment Number</label> <input
+										class="form-control" type="text" th:field="*{enrollmentNo}" required="required">
+								</div>
+							</div>
+
+							<div class="row">
+								<div class="col">
+									<label class="form-label">Roll Number</label> <input
+										class="form-control" type="text" th:field="*{rollNo}" required="required">
+								</div>
+
+								<div class="col">
+									<label class="form-label">Date of Birth</label> <input
+										class="form-control" type="date" th:field="*{dob}" required="required">
+								</div>
+							</div>
+
+							<!-- Enum Fields -->
+							<div class="row">
+								<div class="col">
+									<label class="form-label">Category</label> <select required="required"
+										class="form-control" th:field="*{category}">
+										<option th:each="cat : ${T(com.cf.enums.Category).values()}"
+											th:value="${cat}" th:text="${cat}"></option>
+									</select>
+								</div>
+
+								<div class="col">
+									<label class="form-label">Religion</label> <select required="required"
+										class="form-control" th:field="*{religion}">
+										<option th:each="rel : ${T(com.cf.enums.Religion).values()}"
+											th:value="${rel}" th:text="${rel}"></option>
+									</select>
+								</div>
+							</div>
+
+							<div class="row">
+								<div class="col">
+									<label class="form-label">State</label> <select required="required"
+										class="form-control" th:field="*{state}">
+										<option th:each="st : ${T(com.cf.enums.State).values()}"
+											th:value="${st}" th:text="${st}"></option>
+									</select>
+								</div>
+
+								<div class="col">
+									<label class="form-label">District</label> <select required="required"
+										class="form-control" th:field="*{district}">
+										<option th:each="dist : ${T(com.cf.enums.District).values()}"
+											th:value="${dist}" th:text="${dist}"></option>
+									</select>
+								</div>
+							</div>
+
+							<div class="row">
+								<div class="col">
+									<label class="form-label">Admission Quota</label> <select required="required"
+										class="form-control" th:field="*{admissionQuota}">
+										<option
+											th:each="quota : ${T(com.cf.enums.AdmissionQuota).values()}"
+											th:value="${quota}" th:text="${quota}"></option>
+									</select>
+								</div>
+
+								<div class="col">
+									<label class="form-label">Year</label> <input required="required"
+										class="form-control" type="number" th:field="*{year}">
+								</div>
+							</div>
+
+							<div class="mb-3">
+								<label class="form-label">Address</label>
+								<textarea class="form-control" th:field="*{address}" required="required"></textarea>
+							</div>
+
+							<div class="mb-3">
+								<label class="form-label">Aadhar Number</label> <input
+									class="form-control" type="text" th:field="*{aadharNo}" required="required">
+							</div>
+
+							<div class="row">
+								<div class="col">
+									<label class="form-label">Pincode</label> <input
+										class="form-control" type="number" th:field="*{pinCode}" required="required">
+								</div>
+							</div>
+
+							<!-- Boolean Fields -->
+							<div class="form-check">
+								<input class="form-check-input" type="checkbox"
+									th:field="*{hostel}"> <label class="form-check-label" required="required">Require
+									Hostel?</label>
+							</div>
+
+							<div class="form-check">
+								<input class="form-check-input" type="checkbox"
+									th:field="*{transportation}" required="required"> <label
+									class="form-check-label">Require Transportation?</label>
+							</div>
+
+							
+							<div class="mb-3">
+									<label>Course</label> <select class="form-control" required="required"
+										name="course">
+										<option>--select--</option>
+										<option th:each="c:${courses}" th:value="${c.id}">[[${c.title}]]</option>
+									</select>
+								</div>
+							<div class="row">
+								<div class="col">
+									<label class="form-label">Password</label> <input
+										required="required" class="form-control" name="password"
+										type="password" id="pass">
+								</div>
+
+								<div class="col">
+									<label class="form-label">Confirm Password</label> <input
+										required="required" class="form-control"
+										name="confirmpassword" type="password">
+								</div>
+
+							</div>
+
+
+
+							<div class="mb-3">
+								<label class="form-label">Profile Image (Optional)</label> <input required="required"
+									class="form-control" name="file" type="file">
+							</div>
+
+
+
+
+
+
+							<button type="submit"
+								class="btn custom-link text-white col-md-12">Register</button>
+						</form>
+					</div>
+					<div class="text-center mt-3">
+
+
+						<a href="/admin" class="text-decoration-none"><button
+								class="btn btn-primary col-md-6 mx-auto">Go Back</button></a>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+
+	</section>
+</body>
+</html>

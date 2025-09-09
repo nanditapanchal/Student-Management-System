@@ -1,0 +1,5 @@
+package com.cf.enums;
+
+public enum Religion {
+	HINDUISM, ISLAM, CHRISTIANITY, SIKHISM, BUDDHISM, JAINISM, OTHER
+}

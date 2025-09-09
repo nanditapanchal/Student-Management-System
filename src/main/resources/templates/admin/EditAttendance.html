@@ -1,0 +1,28 @@
+<th:block th:each="attendance : ${attendanceList}">
+    <div class="modal fade" th:id="'editModal'+${attendance.id}" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Attendance</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form th:action="@{/attendance/edit}" method="post">
+                        <input type="hidden" name="attendanceId" th:value="${attendance.id}" />
+
+                        <label>Status:</label>
+                        <select name="status" class="form-control" required>
+                            <option value="Present" th:selected="${attendance.status == 'Present'}">Present</option>
+                            <option value="Absent" th:selected="${attendance.status == 'Absent'}">Absent</option>
+                        </select>
+
+                        <div class="text-center mt-3">
+                            <button type="submit" class="btn btn-success">Update</button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</th:block>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base::layout(~{::section})}">
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+	<section>
+		<div class="container-fluid p-5 mt-5">
+			<div class="row">
+				<div class="col-md-4">
+					<div class="card card-sh">
+						<div class="card-header text-center ">
+							<p class="fs-4">Add Subject</p>
+							<th:block th:if="${session.succMsg}">
+								<p class="text-success fw-bold">[[${session.succMsg}]]</p>
+								<th:block th:text="${@commonServiceImpl.removeSessionMessage}"></th:block>
+							</th:block>
+							<th:block th:if="${session.errorMsg}">
+								<p class="text-danger fw-bold">[[${session.errorMsg}]]</p>
+								<th:block th:text="${@commonServiceImpl.removeSessionMessage}"></th:block>
+							</th:block>
+						</div>
+						<div class="card-body">
+							<form action="/admin/saveSubject" method="post"
+								enctype="multipart/form-data">
+								<div class="mb-3">
+									<label>Enter Subject Name</label> <input type="text" name="name"
+										class="form-control">
+								</div>
+								<div class="mb-3">
+									<label>Enter Credits</label> <input type="number" name="credits"
+										class="form-control">
+								</div>
+								<div class="mb-3">
+									<label>Session</label> <select class="form-control"
+										name="session">
+										<option>--select--</option>
+										<option th:each="s:${sesss}" th:value="${s.id}">[[${s.name}]]</option>
+									</select>
+								</div>
+								<button class="btn btn-primary col-md-12 mt-2">Save</button>
+							</form>
+						</div>
+					</div>
+				</div> 
+				<div class="col-md-8">
+					<div class="card card-sh">
+						<div class="card-header text-center fs-4">Subject Details</div>
+						<div class="card-body">
+							<table class="table">
+								<thead>
+									<tr>
+										<th scope="col">Sl No</th>
+										<th scope="col">Subject</th>
+										<th scope="col">Credits</th>
+										<th scope="col">Session</th>
+										<th scope="col">Action</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr th:each="sub,s:${subjects}">
+										<th scope="row">[[${s.count}]]</th>
+										<td>[[${sub.name}]]</td>
+										<td>[[${sub.credits}]]</td>
+										<td>[[${sub.session.name}]]</td>
+										<td><a th:href="@{'/admin/loadEditSubject/' + ${sub.id}}" class="btn btn-primary btn-sm"><i
+												class="fa-solid fa-pen-to-square  fa-1x"></i> Edit </a> <a
+											th:href="@{'/admin/deleteSubject/' + ${sub.id}}" class="btn btn-danger btn-sm"><i
+												class="fa-solid fa-trash  fa-1x"></i>Delete</a></td>
+									</tr>
+								</tbody>
+							</table>
+							<div class="row">
+								<div class="col-md-4">Total Department : 5</div>
+								<div class="col-md-6">
+									<nav aria-label="Page navigation example">
+										<ul class="pagination">
+											<li class="page-item"><a class="page-link" href="#"
+												aria-label="Previous"> <span aria-hidden="true">&laquo;</span>
+											</a></li>
+
+											<li class="page-item"><a class="page-link" href="#">1</a></li>
+
+											<li class="page-item"><a class="page-link" href="#"
+												aria-label="Next"> <span aria-hidden="true">&raquo;</span>
+											</a></li>
+										</ul>
+									</nav>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+</html>

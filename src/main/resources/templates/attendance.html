@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleap.org"
+	th:replace="~{base::layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<section>
+	<div class="container mt-5">
+		<h2 class="text-center">Mark Attendance</h2>
+
+		<th:block th:if="${session.succMsg}">
+			<p class="text-success fw-bold text-center">[[${session.succMsg}]]</p>
+			<th:block th:text="${@commonServiceImpl.removeSessionMessage}"></th:block>
+		</th:block>
+		<th:block th:if="${session.errorMsg}">
+			<p class="text-danger fw-bold text-center">[[${session.errorMsg}]]</p>
+			<th:block th:text="${@commonServiceImpl.removeSessionMessage}"></th:block>
+		</th:block>
+
+		<!-- Attendance Form -->
+		<form th:action="@{/attendance/mark}" method="post"
+			class="card p-4 shadow">
+			<div class="mb-3">
+				<label class="form-label">Student</label> <select name="studentId"
+					class="form-select" required>
+					<option th:each="student : ${students}" th:value="${student.id}"
+						th:text="${student.name}"></option>
+				</select>
+			</div>
+
+			<div class="mb-3">
+				<label class="form-label">Subject</label> <select name="subjectId"
+					class="form-select" required>
+					<option th:each="subject : ${subjects}" th:value="${subject.id}"
+						th:text="${subject.name}"></option>
+				</select>
+			</div>
+
+			<div class="mb-3">
+				<label class="form-label">Teacher ID</label> <input type="number"
+					name="teacherId" class="form-control" required />
+			</div>
+
+			<div class="mb-3">
+				<label class="form-label">Status</label>
+				<div>
+					<input type="radio" name="present" value="true" checked>
+					Present <input type="radio" name="present" value="false"
+						class="ms-3"> Absent
+				</div>
+			</div>
+
+			<button type="submit" class="btn btn-primary w-100">Mark
+				Attendance</button>
+		</form>
+
+		<hr>
+
+		<!-- Filter Attendance -->
+		<h2 class="text-center mt-4">Filter Attendance</h2>
+		<form th:action="@{/attendance/filter}" method="get"
+			class="card p-4 shadow">
+			<div class="mb-3">
+				<label class="form-label">Student</label> <select name="studentId"
+					class="form-select">
+					<option th:each="student : ${students}" th:value="${student.id}"
+						th:text="${student.name}"></option>
+				</select>
+			</div>
+
+			<div class="mb-3">
+				<label class="form-label">Subject</label> <select name="subjectId"
+					class="form-select">
+					<option th:each="subject : ${subjects}" th:value="${subject.id}"
+						th:text="${subject.name}"></option>
+				</select>
+			</div>
+
+			<div class="mb-3">
+				<label class="form-label">Date</label> <input type="date"
+					name="date" class="form-control" required />
+			</div>
+
+			<button type="submit" class="btn btn-primary w-100">Filter
+				Attendance</button>
+		</form>
+
+		<!-- Attendance Records Table -->
+		<table class="table table-striped mt-4">
+			<thead>
+				<tr>
+					<th>Student</th>
+					<th>Subject</th>
+					<th>Date</th>
+					<th>Status</th>
+					<th>Updated By</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="record : ${attendanceList}">
+					<td th:text="${record.student.name}"></td>
+					<td th:text="${record.subject.name}"></td>
+					<td th:text="${record.date}"></td>
+					<td th:text="${record.present ? 'Present' : 'Absent'}"></td>
+					<td th:text="${record.updatedBy.name}"></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	</section>
+</body>
+</html>
